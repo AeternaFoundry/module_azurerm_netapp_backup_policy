@@ -10,5 +10,15 @@ resource "azurerm_netapp_backup_policy" "netapp_backup_policies" {
   monthly_backups_to_keep = each.value.monthly_backups_to_keep
   tags                    = each.value.tags
   weekly_backups_to_keep  = each.value.weekly_backups_to_keep
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
